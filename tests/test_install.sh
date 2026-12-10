@@ -65,4 +65,8 @@ check "unmarked copy not duplicated" "[ \"\$(grep -c '^ROUTER_MODE:' '$CODEX_HOM
 check "claude stats runs" "HOME='$T' python3 '$ROOT/claude/router/stats.py' 1 >/dev/null"
 check "codex stats runs" "HOME='$T' python3 '$ROOT/codex/router_stats.py' 1 >/dev/null"
 
-[ "$fails" = 0 ] && echo "all checks passed" || { echo "$fails check(s) failed"; exit 1; }
+if [ "$fails" != 0 ]; then
+  echo "$fails check(s) failed"
+  exit 1
+fi
+echo "all checks passed"
