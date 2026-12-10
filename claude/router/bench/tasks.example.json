@@ -1,0 +1,41 @@
+{
+  "repo": "~/path/to/your/repository",
+  "commit": "HEAD-COMMIT-SHA",
+  "tasks": [
+    {
+      "id": "t1_search",
+      "type": "simple search",
+      "prompt": "In this repository, at which file and line is the database schema created? Answer only with path:line. Do not modify any file.",
+      "check": "answer_has_all",
+      "expect": ["schema.sql:1"]
+    },
+    {
+      "id": "t3_rename",
+      "type": "mechanical edit",
+      "prompt": "Rename the function `old_name` to `new_name` everywhere in the repository (definition and calls), with no other change. Check that the build passes.",
+      "check": "shell",
+      "shell": "! git grep -q 'old_name' && git grep -q 'new_name' && make build"
+    },
+    {
+      "id": "t4_debug",
+      "type": "ordinary debugging",
+      "seed": {
+        "file": "src/dates.py",
+        "old": "timedelta(days=1)",
+        "new": "timedelta(days=2)"
+      },
+      "prompt": "A unit test fails. Find the cause and fix the code without modifying any test. Check with `make test`.",
+      "check": "shell",
+      "shell": "! git diff -U0 | grep -qE '^[-+].*assert' && make test"
+    },
+    {
+      "id": "t5_survey",
+      "type": "heavy repository exploration",
+      "prompt": "Survey how authentication is handled across this repository: login, tokens, refresh, storage, API. 8 lines maximum, each with file:line. Do not modify any file.",
+      "check": "answer_has_min",
+      "expect": ["auth"],
+      "expect_any": ["token", "session", "login", "refresh", "middleware"],
+      "expect_min": 3
+    }
+  ]
+}

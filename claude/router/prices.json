@@ -1,0 +1,37 @@
+{
+  "note": "USD per million tokens, Anthropic first-party API list prices (claude-api skill, cached 2026-11-03). Cache write = 1.25x input (5 min) or 2x input (1 h). Checked against claude -p costUSD on 2026-12-10: Opus 1h writes and Haiku 5m writes match to the cent. Haiku price is for prompts up to 100K tokens. Theoretical only: a subscription is not billed per token. Long prompts: Haiku 5.5 input/output are $0.50/$2.50 beyond 100K prompt tokens (documented); cache rates are assumed to scale by the same 5x (not verified).",
+  "models": {
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0,
+      "cache_read": 0.2,
+      "output": 20.0
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "cache_write_5m": 2.5,
+      "cache_write_1h": 4.0,
+      "cache_read": 0.1,
+      "output": 10.0
+    },
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "cache_write_5m": 0.125,
+      "cache_write_1h": 0.2,
+      "cache_read": 0.01,
+      "output": 0.5,
+      "long_context": {
+        "threshold_tokens": 100000,
+        "multiplier": 5
+      }
+    },
+    "claude-fable-5-2": {
+      "input": 8.0,
+      "cache_write_5m": 10.0,
+      "cache_write_1h": 16.0,
+      "cache_read": 0.2,
+      "output": 40.0
+    }
+  }
+}
