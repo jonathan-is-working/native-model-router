@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env
+.env.*
+# benchmark: your own tasks and results stay local
+claude/router/bench/tasks.json
+claude/router/bench/results.jsonl
