@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lint shell
+        if: runner.os == 'Linux'
+        run: shellcheck install.sh tests/test_install.sh
+      - name: Compile Python
+        run: python3 -m py_compile claude/router/stats.py claude/router/bench/ab.py codex/router_stats.py
+      - name: Validate JSON and TOML
+        run: |
+          python3 -c "import json; [json.load(open(p)) for p in ['claude/router/prices.json', 'claude/router/bench/tasks.example.json']]"
+          python3 -c "import tomllib, glob; [tomllib.load(open(p, 'rb')) for p in glob.glob('codex/agents/*.toml')]"
+      - name: Install, update and uninstall in a throwaway home
+        run: bash tests/test_install.sh
